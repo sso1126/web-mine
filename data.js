@@ -44,7 +44,7 @@ const movies = [
         title: "언어의 정원", year: 2013, date: "2013-05-31", rating: 7.5,
         poster: "/5KhyIJiLMJ7M2IuKhzaj1cce4Rd.jpg", type: "mine", rank: null, overview: "한 소년과 소녀가 비 오는 날 우연히 만난 정원에서 서로의 마음을 나누며 성장하는 이야기를 그린 애니메이션 영화. 그들은 서로의 상처와 아픔을 이해하며, 사랑과 희망을 찾아가는 여정을 함께한다."
     },
-    
+
     {
         title: "메리와 마녀의 꽃", year: 2017, date: "2017-07-08", rating: 7.1,
         poster: "/ijeEYI3zIWSsoLAVHYBlIqqFvGm.jpg", type: "mine", rank: null, overview: "한 소녀가 마법의 꽃을 발견하고, 그 꽃의 힘으로 마법 학교에 입학하게 되는 이야기를 그린 애니메이션 영화. 그녀는 새로운 친구들과 함께 모험을 떠나며, 자신의 용기와 잠재력을 발견하게 된다."
