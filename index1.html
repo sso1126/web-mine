@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>나만의 애니메이션 영화 보드(전소영)</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Song+Myung&display=swap"
+        rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+
+<body>
+
+    <!-- 상단 헤더 -->
+    <header class="top">
+
+        <h1>전소영 :: 나만의 애니메이션 영화 보드</h1>
+
+        <nav>
+            <ul>
+                <li><a href="#mine">보드</a></li>
+                <li><a href="#intro">사이트 소개</a></li>
+                <li><a href="#plusone">플러스원</a></li>
+            </ul>
+        </nav>
+
+    </header>
+
+
+    <!-- 메인 소개 영역 -->
+    <section class="hero" id="intro">
+
+        <h3>나만의 애니메이션 영화 보드</h3>
+
+        <p>
+            좋아하는 애니메이션 영화를 모으고,
+            새로운 작품을 발견해 보세요.
+        </p>
+
+    </section>
+
+
+    <!-- 영화 보드 -->
+    <main id="mine">
+
+        <!-- 영화 검색 및 정렬 도구 -->
+
+        <div class="toolbar">
+
+            <!-- 영화 검색 -->
+            <input id="q" type="search" placeholder="영화 제목 검색" aria-label="영화 제목 검색">
+
+            <!-- 영화 정렬 -->
+            <label for="sort">정렬</label>
+
+            <select id="sort">
+
+                <option value="rating">평점순</option>
+
+                <option value="year">최신 개봉순</option>
+
+                <option value="title">제목 가나다순</option>
+
+            </select>
+
+
+            <!-- 찜한 영화만 보기 -->
+            <label class="liked-filter">
+
+                <input type="checkbox" id="likedOnly">
+
+                찜한 영화만 보기
+
+            </label>
+
+
+            <!-- 영화 개수 및 찜 개수 -->
+            <p>
+                전체 영화 :
+                <span id="count">0편</span>
+
+                / 찜 :
+                <span id="likeCount">0</span>편
+            </p>
+
+        </div>
+
+
+        <!-- 영화 카드가 생성되는 영역 -->
+        <section class="board" id="board">
+
+        </section>
+
+
+        <!-- 검색 결과가 없을 때 표시 -->
+        <p class="state-empty" hidden>
+            조건에 맞는 영화가 없습니다.
+        </p>
+
+
+        <!-- 영화 상세 정보 창 -->
+        <dialog id="detail">
+
+            <button type="button" id="closeDetail">
+
+                닫기
+
+            </button>
+
+            <div id="detailBody">
+
+            </div>
+
+        </dialog>
+
+    </main>
+
+
+    <!-- 플러스원 페이지 -->
+    <section id="plusone" class="plusone">
+
+        <h2>애니메이션 탐험소</h2>
+
+        <p>
+            다양한 애니메이션 영화를 탐색하고
+            새로운 작품을 발견해 보세요.
+        </p>
+
+        <p>
+            장르별 영화 추천 및 애니메이션 영화 정보는
+            추후 TMDB API를 연결하여 제공할 예정입니다.
+        </p>
+
+    </section>
+
+
+    <!-- 하단 푸터 -->
+    <footer>
+
+        <p>
+            이 사이트는 TMDB API를 사용하지만
+            TMDB의 보증이나 인증을 받지 않았습니다.
+        </p>
+
+        <p>
+            This product uses the TMDB API but is not endorsed
+            or certified by TMDB.
+        </p>
+
+        <p>
+            포스터와 영화 정보 :
+            <a href="https://www.themoviedb.org/" target="_blank" rel="noopener noreferrer">
+                TMDB
+            </a>
+        </p>
+
+        <p>
+            제작자 : 전소영 (컴퓨터융합학부 26학번)
+        </p>
+
+    </footer>
+
+
+    <!-- JavaScript 연결 -->
+    <script src="./data.js"></script>
+
+    <script src="./app.js"></script>
+
+</body>
+
+</html>

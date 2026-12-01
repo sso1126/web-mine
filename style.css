@@ -1,0 +1,493 @@
+
+:root {
+    --bg: #f5dce9;
+    --surface: #fff3f9;
+    --text: #493653;
+    --accent: #9470bd;
+    --warn: #d96b9b;
+    --pink: #e58bb5;
+    --purple: #a98bcf;
+    --font-title: "Black Han Sans", sans-serif;
+    --font-body: "Noto Sans KR", sans-serif;
+    --gap: 20px;
+}
+
+
+/* 기본 설정 */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background: linear-gradient(135deg, #f8dce9, #e5d8f5);
+    color: var(--text);
+    font-family: var(--font-body);
+    min-height: 100vh;
+    margin: 0;
+    padding: 16px;
+}
+
+
+/* 공통 영역 */
+main,
+.top,
+.hero,
+footer {
+    max-width: 1100px;
+    margin: 0 auto 24px;
+}
+
+
+/* 상단 메뉴 */
+.top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+h1 {
+    color: #76518f;
+    font-family: var(--font-title);
+    font-weight: normal;
+}
+
+nav ul {
+    display: flex;
+    flex-direction: row;
+    gap: 20px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+nav a {
+    color: #76518f;
+    text-decoration: none;
+    font-weight: bold;
+    transition: color 0.2s;
+}
+
+nav a:hover {
+    color: #d45e91;
+}
+
+
+/* 메인 소개 영역 */
+.hero {
+    background-image:
+        linear-gradient(rgba(75, 42, 91, 0.48), rgba(75, 42, 91, 0.58)),
+        url("https://image.tmdb.org/t/p/w1280/rVOll8XOde5BuIF4tGO1q0pfngQ.jpg");
+
+    background-size: cover;
+    background-position: center;
+    min-height: 40vh;
+    padding: 24px;
+    color: #fff;
+    border: 2px solid rgba(255, 255, 255, 0.6);
+    border-radius: 20px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    box-shadow: 0 8px 22px rgba(117, 73, 139, 0.25);
+}
+
+.hero h3 {
+    font-family: var(--font-title);
+    font-size: 2rem;
+    font-weight: normal;
+}
+
+.hero p {
+    line-height: 1.6;
+}
+
+
+/* 검색 및 정렬 영역 */
+.toolbar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    color: var(--text);
+    background: #fff1f8;
+    border: 2px solid #d9b4d8;
+    padding: 16px;
+    border-radius: 16px;
+    margin-bottom: 24px;
+    box-shadow: 0 5px 14px rgba(128, 85, 151, 0.15);
+}
+
+.toolbar input[type="search"],
+.toolbar select {
+    padding: 9px 12px;
+    border: 1.5px solid #c7a6d7;
+    border-radius: 10px;
+    background: #fffafd;
+    color: var(--text);
+    outline: none;
+}
+
+.toolbar input[type="search"]:focus,
+.toolbar select:focus {
+    border-color: #966bbd;
+    box-shadow: 0 0 0 3px rgba(150, 107, 189, 0.2);
+}
+
+.toolbar p {
+    margin: 0;
+}
+
+
+/* 영화 카드 배치 */
+.board {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--gap);
+}
+
+@media (min-width: 600px) {
+    .board {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 1024px) {
+    .board {
+        grid-template-columns: repeat(5, 1fr);
+    }
+}
+
+
+/* 영화 카드 */
+.card {
+    border-radius: 16px;
+    overflow: hidden;
+    background: #fff7fc;
+    color: #493653;
+    position: relative;
+
+    border: 2px solid #d8b9df;
+    box-shadow: 0 6px 16px rgba(116, 72, 139, 0.2);
+
+    transition: transform 0.3s, box-shadow 0.3s;
+    animation: rise 0.6s backwards;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    border-color: #c58bc0;
+    box-shadow: 0 12px 28px rgba(174, 91, 151, 0.3);
+}
+
+.poster {
+    width: 100%;
+    display: block;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+}
+
+.info {
+    padding: 12px 16px;
+    background: #fff7fc;
+}
+
+.info h3 {
+    color: #76518f;
+}
+
+
+/* 영화 배지 */
+.rank {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: #d96b9b;
+    color: #fff;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-weight: bold;
+    animation: pulse 2s infinite;
+}
+
+.badge {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: #9876c2;
+    color: #fff;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-weight: bold;
+    animation: pulse 2s infinite;
+}
+
+.card.hot .badge {
+    background: #d45e91;
+    color: #fff;
+}
+
+
+/* 찜 버튼 */
+.like {
+    border: none;
+    background: none;
+    font-size: 1.4rem;
+    color: #b9a4c9;
+    cursor: pointer;
+    transition: transform 0.2s, color 0.2s;
+}
+
+.like:hover {
+    transform: scale(1.2);
+}
+
+.like.liked {
+    color: #df5d94;
+}
+
+
+/* 영화 상세창 */
+#detail {
+    width: 90%;
+    max-width: 360px;
+    max-height: 80vh;
+    overflow-y: auto;
+
+    padding: 20px;
+    border: 2px solid #d3a8d4;
+    border-radius: 18px;
+
+    margin: auto;
+    background: #fff4fa;
+    color: var(--text);
+
+    box-shadow: 0 10px 35px rgba(94, 55, 115, 0.3);
+}
+
+
+/* 상세창 바깥쪽 */
+#detail::backdrop {
+    background: rgba(57, 34, 72, 0.65);
+    backdrop-filter: blur(3px);
+}
+
+
+/* 상세창 닫기 버튼 */
+#closeDetail {
+    display: block;
+    margin-left: auto;
+    margin-bottom: 12px;
+
+    border: none;
+    border-radius: 20px;
+    padding: 7px 14px;
+
+    background: #e6d4f0;
+    color: #684b82;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#closeDetail:hover {
+    background: #d2b9e5;
+}
+
+
+/* 상세창 포스터 */
+.detail-poster {
+    display: block;
+    width: 100%;
+    max-height: 230px;
+    object-fit: contain;
+    margin-bottom: 12px;
+    border-radius: 10px;
+}
+
+
+/* 상세창 제목 */
+#detailBody h2 {
+    color: #80599f;
+    font-family: var(--font-title);
+    font-weight: normal;
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+
+/* 상세창 내용 */
+#detailBody p {
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.detail {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--gap);
+}
+
+.detail dt {
+    color: #80599f;
+    font-weight: bold;
+}
+
+.detail dl {
+    background: #f0e3f5;
+    border: 1px solid #d4b9df;
+    color: var(--text);
+    padding: 12px;
+    border-radius: 12px;
+}
+
+
+/* 검색 결과가 없을 때 */
+.state-empty {
+    color: #76518f;
+    text-align: center;
+    padding: 24px;
+    font-weight: bold;
+}
+
+.state-empty[hidden] {
+    display: none;
+}
+
+
+/* 애니메이션 */
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.1);
+    }
+}
+
+@keyframes rise {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* 카드 순서별 등장 효과 */
+.card:nth-child(1) {
+    animation-delay: 0s;
+}
+
+.card:nth-child(2) {
+    animation-delay: 0.1s;
+}
+
+.card:nth-child(3) {
+    animation-delay: 0.2s;
+}
+
+.card:nth-child(4) {
+    animation-delay: 0.3s;
+}
+
+.card:nth-child(5) {
+    animation-delay: 0.4s;
+}
+
+
+/* 로딩 스켈레톤 */
+.skeleton {
+    display: none;
+    min-height: 360px;
+    border-radius: 12px;
+    border: 1px solid #d8b9df;
+    background: linear-gradient(
+        90deg,
+        #eadcf2 25%,
+        #fff0f7 37%,
+        #eadcf2 63%
+    );
+    background-size: 400% 100%;
+    animation: shimmer 1.4s ease-in-out infinite;
+}
+
+body.is-loading .skeleton {
+    display: block;
+}
+
+body.is-loading .card {
+    display: none;
+}
+
+@keyframes shimmer {
+    from {
+        background-position: 100% 50%;
+    }
+
+    to {
+        background-position: 0 50%;
+    }
+}
+
+
+/* 플러스원 영역 */
+.plusone {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 28px;
+    border-radius: 18px;
+
+    background: #f9eaf4;
+    border: 2px solid #d4b0d9;
+
+    box-shadow: 0 6px 18px rgba(116, 72, 139, 0.17);
+}
+
+.plusone h2 {
+    color: #80599f;
+    font-family: var(--font-title);
+    font-weight: normal;
+}
+
+
+/* 하단 */
+footer {
+    color: #76518f;
+    font-size: 13px;
+    line-height: 1.7;
+    text-align: center;
+    padding: 20px;
+}
+
+
+/* 작은 화면 */
+@media (max-width: 599px) {
+    .top {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    nav ul {
+        gap: 14px;
+    }
+
+    .hero {
+        min-height: 30vh;
+    }
+
+    .hero h3 {
+        font-size: 1.6rem;
+    }
+
+    .toolbar {
+        align-items: stretch;
+    }
+}
